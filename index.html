@@ -90,23 +90,27 @@ input,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-r
 <script>
 const PAGES = 16;
 // Which products and buttons appear under each catalogue page (page number: config).
-const TEL = '+27745718332';
+const TEL = '+27745718332', TO = 'office@getlinked.co.za';
+// Pre-filled enquiry email to LINK, tailored to the page the visitor is on.
+const mail = (subject, topic, p) => `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+`Hi LINK team,\n\nI came across your December 2026 Mbombela catalogue (page ${p}) and I'd love to find out more about ${topic}.\n\nCould you please send me the details, availability and next steps?\n\nA little about me:\nName:\nBusiness:\nPhone / WhatsApp:\nBest time to reach me:\n\nThank you,\n`)}`;
+const WA = 'https://wa.me/27745718332?text=' + encodeURIComponent("Hi LINK! I found your December 2026 catalogue and I'd love to know more about working with you.");
 const SHOP = {
-  3: {items: ['connect','grow','impact','boost']},
-  4: {items: ['connect','grow','impact','boost']},
-  5: {links: [['Call Creative Minds','tel:0137415235'],['Email','mailto:info@cmnelspruit.co.za']]},
-  6: {items: ['mag_digital','mag_print','mag_bulk']},
-  7: {items: ['ad_full','ad_quarter'], links: [['Ask about bundles','mailto:office@getlinked.co.za?subject=Advert bundle enquiry']]},
-  8: {items: ['gf_bronze','gf_silver','gf_gold']},
-  9: {items: ['gf_bronze','gf_silver','gf_gold']},
-  10:{links: [['Call D-SHE','tel:+27837661020'],['Visit website','https://www.safetydshe.co.za']]},
-  11:{links: [['Find a freelancer','mailto:office@getlinked.co.za?subject=Local talent enquiry']]},
-  12:{links: [['Call +27 74 571 8332','tel:'+TEL],['WhatsApp','https://wa.me/27745718332'],['Email us','mailto:office@getlinked.co.za']]},
-  13:{links: [['Book with LINK','tel:'+TEL]]},
+  2: {goto: [['Partners',4],['Magazine',6],['Green Fever',8],['Boost',4],['Talent',11],['Get LINKED',12]]},
+  3: {items: ['connect','grow','impact','boost'], links: [['Ask about packages', mail('Partner package enquiry','the LINK partner packages (Connect, Grow, Impact or the Christmas Boost)',3)]]},
+  4: {items: ['connect','grow','impact','boost'], links: [['Ask about packages', mail('Partner package enquiry','the LINK partner packages (Connect, Grow, Impact or the Christmas Boost)',4)]]},
+  5: {links: [['Call Creative Minds','tel:0137415235'],['Enquire via LINK', mail('Creative Minds training enquiry','the Creative Minds computer training featured in your catalogue',5)]]},
+  6: {items: ['mag_digital','mag_print','mag_bulk'], links: [['Ask about the magazine', mail('The Linkage Magazine enquiry','The Linkage Magazine (digital, printed or bulk copies)',6)]]},
+  7: {items: ['ad_full','ad_quarter'], links: [['Ask about bundles', mail('Advert bundle enquiry','advert bundles in The Linkage Magazine (full-page and quarter-page)',7)]]},
+  8: {items: ['gf_bronze','gf_silver','gf_gold'], links: [['Ask about Green Fever', mail('Project Green Fever enquiry','sponsoring a clean-up through Project Green Fever',8)]]},
+  9: {items: ['gf_bronze','gf_silver','gf_gold'], links: [['Ask about Green Fever', mail('Project Green Fever enquiry','sponsoring a clean-up through Project Green Fever',9)]]},
+  10:{links: [['Call D-SHE','tel:+27837661020'],['Visit website','https://www.safetydshe.co.za'],['Enquire via LINK', mail('D-SHE Training & Consulting enquiry','D-SHE health and safety training featured in your catalogue',10)]]},
+  11:{links: [['Find a freelancer','https://flam.getlinked.co.za']]},
+  12:{links: [['Call +27 74 571 8332','tel:'+TEL],['WhatsApp',WA],['Email us', mail('General enquiry','working with LINK',12)]]},
+  13:{links: [['Book with LINK','tel:'+TEL],['Enquire about December', mail('December booking enquiry','booking a December promotion with LINK',13)]]},
   14:{links: [['Discover the collection','https://www.zoelife.co.za']]},
-  15:{goto: [['Partner',4],['Advertise',7],['Christmas Boost',4]]},
-  16:{links: [['getlinked.co.za','https://www.getlinked.co.za'],['Call us','tel:'+TEL]]},
-  2: {goto: [['Partners',4],['Magazine',6],['Green Fever',8],['Boost',4],['Talent',11],['Get LINKED',12]]}
+  15:{goto: [['Partner',4],['Advertise',7],['Christmas Boost',4]], links: [['Email us', mail('General enquiry','working with LINK',15)]]},
+  16:{links: [['getlinked.co.za','https://www.getlinked.co.za'],['Call us','tel:'+TEL],['WhatsApp',WA]]}
 };
 const $ = (s) => document.querySelector(s);
 const R = (n) => 'R' + n.toLocaleString('en-ZA');
