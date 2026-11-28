@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LINK December Catalogue · Mbombela</title>
+<meta name="description" content="Local reach from R280. Partner packages, adverts, The Linkage Magazine and Project Green Fever.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1665d8;--ink:#0f1b33;--paper:#eef2fa;--sun:#ffd23f;--line:#d9e0ee;--mute:#5d6a85}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.5 Poppins,system-ui,sans-serif;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:var(--blue);color:#fff}
+header b{font-size:20px;letter-spacing:.5px}
+#count{font-size:13px;opacity:.9}
+.bagbtn{background:var(--sun);color:var(--ink);border:0;border-radius:99px;padding:8px 16px;font-weight:600}
+#track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;min-height:0}
+#track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;gap:12px;padding:12px 16px;overflow-y:auto;min-height:0}
+.slide img{width:100%;max-height:60dvh;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 2px 14px rgba(15,27,51,.18)}
+.panel{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.item small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
+.price{white-space:nowrap;font-weight:700}
+.add{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:600;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.links button{background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:8px;padding:7px 12px;font-weight:600;text-decoration:none}
+@media(min-width:900px){
+ .slide{flex-direction:row;align-items:center;justify-content:center;gap:28px;padding:16px 72px}
+ .slide img{width:auto;max-width:48%;max-height:100%}
+ .panel{width:380px;max-height:100%;overflow-y:auto}
+}
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 16px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+nav button{width:40px;height:40px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:18px}
+nav button:disabled{opacity:.3}
+#dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+#dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+#dots i.on{background:var(--blue);width:20px;border-radius:4px}
+/* bag drawer */
+#shade{position:fixed;inset:0;background:rgba(15,27,51,.5);display:none;z-index:5}
+#bag{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:6;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+body.open #shade{display:block}body.open #bag{transform:none}
+#bag h2{margin:0;padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:18px}
+#bag h2 button{border:0;background:none;font-size:24px}
+#lines{flex:1;overflow-y:auto;padding:12px 16px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff}
+form{padding:12px 16px;border-top:1px solid var(--line);display:grid;gap:8px}
+input,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.pay{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:700}
+.pay:disabled{opacity:.5}
+#err{color:#b3261e;font-size:13px;min-height:1em}
+#thanks{display:none;background:var(--sun);padding:10px 16px;font-weight:600;text-align:center}
+@media(prefers-reduced-motion:reduce){#bag{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <b>LINK</b><span id="count"></span>
+  <button class="bagbtn" id="openBag">Bag (<span id="n">0</span>)</button>
+</header>
+<div id="thanks">Payment received. Thank you! A confirmation email is on its way.</div>
+<main id="track" aria-label="Catalogue pages"></main>
+<nav>
+  <button id="prev" aria-label="Previous page">‹</button>
+  <div id="dots"></div>
+  <button id="next" aria-label="Next page">›</button>
+</nav>
+
+<div id="shade"></div>
+<aside id="bag" aria-label="Your bag">
+  <h2>Your bag <button id="closeBag" aria-label="Close bag">×</button></h2>
+  <div id="lines"></div>
+  <form id="f">
+    <input name="name" placeholder="Full name" required autocomplete="name">
+    <input name="business" placeholder="Business name" autocomplete="organization">
+    <input name="email" type="email" placeholder="Email" required autocomplete="email">
+    <input name="phone" type="tel" placeholder="Phone / WhatsApp" required autocomplete="tel">
+    <textarea name="notes" rows="2" placeholder="Anything we should know? (optional)"></textarea>
+    <div id="err" role="alert"></div>
+    <button class="pay" id="pay">Pay securely with Paystack</button>
+  </form>
+</aside>
+
+<script>
+const PAGES = 16;
+// Which products and buttons appear under each catalogue page (page number: config).
+const TEL = '+27745718332';
+const SHOP = {
+  3: {items: ['connect','grow','impact','boost']},
+  4: {items: ['connect','grow','impact','boost']},
+  5: {links: [['Call Creative Minds','tel:0137415235'],['Email','mailto:info@cmnelspruit.co.za']]},
+  6: {items: ['mag_digital','mag_print','mag_bulk']},
+  7: {items: ['ad_full','ad_quarter'], links: [['Ask about bundles','mailto:office@getlinked.co.za?subject=Advert bundle enquiry']]},
+  8: {items: ['gf_bronze','gf_silver','gf_gold']},
+  9: {items: ['gf_bronze','gf_silver','gf_gold']},
+  10:{links: [['Call D-SHE','tel:+27837661020'],['Visit website','https://www.safetydshe.co.za']]},
+  11:{links: [['Find a freelancer','mailto:office@getlinked.co.za?subject=Local talent enquiry']]},
+  12:{links: [['Call +27 74 571 8332','tel:'+TEL],['WhatsApp','https://wa.me/27745718332'],['Email us','mailto:office@getlinked.co.za']]},
+  13:{links: [['Book with LINK','tel:'+TEL]]},
+  14:{links: [['Discover the collection','https://www.zoelife.co.za']]},
+  15:{goto: [['Partner',4],['Advertise',7],['Christmas Boost',4]]},
+  16:{links: [['getlinked.co.za','https://www.getlinked.co.za'],['Call us','tel:'+TEL]]},
+  2: {goto: [['Partners',4],['Magazine',6],['Green Fever',8],['Boost',4],['Talent',11],['Get LINKED',12]]}
+};
+const $ = (s) => document.querySelector(s);
+const R = (n) => 'R' + n.toLocaleString('en-ZA');
+const money = (n) => R(n);
+let CAT = {}, bag = JSON.parse(localStorage.getItem('bag') || '{}');
+
+const track = $('#track'), dots = $('#dots');
+function build() {
+  for (let p = 1; p <= PAGES; p++) {
+    const s = SHOP[p] || {};
+    const el = document.createElement('section');
+    el.className = 'slide';
+    el.setAttribute('aria-label', `Page ${p} of ${PAGES}`);
+    el.innerHTML = `<img src="pages/p${String(p).padStart(2,'0')}.webp" alt="Catalogue page ${p}" ${p > 2 ? 'loading="lazy"' : ''}>` +
+      `<div class="panel">` +
+      (s.items || []).map((id) => { const i = CAT[id]; return `<div class="item"><div><b>${i.name}</b><small>${i.desc}</small></div><div style="text-align:right"><div class="price">${money(i.price)}</div><small>${i.unit}</small><button class="add" data-add="${id}">Add to bag</button></div></div>`; }).join('') +
+      ((s.links || s.goto) ? `<div class="links">` +
+        (s.links || []).map(([t,h]) => `<a href="${h}" ${h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${t}</a>`).join('') +
+        (s.goto || []).map(([t,n]) => `<button data-go="${n}">${t}</button>`).join('') + `</div>` : '') +
+      `</div>`;
+    track.appendChild(el);
+    dots.appendChild(document.createElement('i'));
+  }
+}
+function page() { return Math.round(track.scrollLeft / track.clientWidth) + 1; }
+function go(n) { track.scrollTo({left: (n - 1) * track.clientWidth, behavior: 'smooth'}); }
+function sync() {
+  const p = Math.min(PAGES, Math.max(1, page()));
+  [...dots.children].forEach((d, i) => d.classList.toggle('on', i === p - 1));
+  $('#count').textContent = `${p} / ${PAGES}`;
+  $('#prev').disabled = p === 1; $('#next').disabled = p === PAGES;
+}
+track.addEventListener('scroll', () => requestAnimationFrame(sync), {passive: true});
+$('#prev').onclick = () => go(page() - 1);
+$('#next').onclick = () => go(page() + 1);
+addEventListener('keydown', (e) => { if (document.body.classList.contains('open')) return; if (e.key === 'ArrowRight') go(page() + 1); if (e.key === 'ArrowLeft') go(page() - 1); });
+addEventListener('resize', () => go(page()));
+
+// bag
+const save = () => localStorage.setItem('bag', JSON.stringify(bag));
+function renderBag() {
+  const ids = Object.keys(bag);
+  $('#n').textContent = ids.reduce((s, i) => s + bag[i], 0);
+  const total = ids.reduce((s, i) => s + CAT[i].price * bag[i], 0);
+  $('#lines').innerHTML = ids.length
+    ? ids.map((id) => `<div class="line"><div><b>${CAT[id].name}</b><div class="qty"><button data-q="${id}:-1" aria-label="Less">−</button>${bag[id]}<button data-q="${id}:1" aria-label="More">+</button></div></div><div class="price">${money(CAT[id].price * bag[id])}</div></div>`).join('') + `<div class="line"><b>Total</b><b class="price">${money(total)}</b></div>`
+    : '<p style="color:var(--mute)">Your bag is empty. Swipe the catalogue and tap Add to bag.</p>';
+  $('#pay').disabled = !ids.length;
+  $('#pay').textContent = ids.length ? `Pay ${money(total)} with Paystack` : 'Pay securely with Paystack';
+  save();
+}
+const openBag = (o) => document.body.classList.toggle('open', o);
+$('#openBag').onclick = () => openBag(true);
+$('#closeBag').onclick = $('#shade').onclick = () => openBag(false);
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-add]'), g = e.target.closest('[data-go]'), q = e.target.closest('[data-q]');
+  if (a) { bag[a.dataset.add] = Math.min(20, (bag[a.dataset.add] || 0) + 1); renderBag(); a.textContent = 'Added ✓'; setTimeout(() => a.textContent = 'Add to bag', 900); }
+  if (g) go(+g.dataset.go);
+  if (q) { const [id, d] = q.dataset.q.split(':'); bag[id] = (bag[id] || 0) + +d; if (bag[id] < 1) delete bag[id]; renderBag(); }
+});
+
+$('#f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = $('#pay'), err = $('#err'); err.textContent = ''; btn.disabled = true;
+  try {
+    const customer = Object.fromEntries(new FormData(e.target));
+    const items = Object.entries(bag).map(([id, qty]) => ({id, qty}));
+    const r = await fetch('/api/checkout', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({items, customer})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'Something went wrong.');
+    location.href = d.url; // Paystack hosted checkout
+  } catch (x) { err.textContent = x.message; btn.disabled = false; }
+});
+
+(async function init() {
+  CAT = (await (await fetch('catalog.json')).json()).items;
+  // drop anything in a saved bag that no longer exists
+  Object.keys(bag).forEach((k) => { if (!CAT[k]) delete bag[k]; });
+  build(); renderBag(); sync();
+  const q = new URLSearchParams(location.search);
+  if (q.get('reference') || q.get('trxref')) {
+    bag = {}; renderBag(); $('#thanks').style.display = 'block'; history.replaceState({}, '', '/');
+  }
+})();
+</script>
+</body>
+</html>

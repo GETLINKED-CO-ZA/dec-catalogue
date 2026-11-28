@@ -1,0 +1,17 @@
+{
+  "currency": "ZAR",
+  "items": {
+    "connect":   {"name": "LINK Connect",    "desc": "Green Fever support for 1 person. Small and emerging businesses.", "price": 650,  "unit": "per month"},
+    "grow":      {"name": "LINK Grow",       "desc": "1 full-page A4 advert per month.",                                "price": 1000, "unit": "per month"},
+    "impact":    {"name": "LINK Impact",     "desc": "2 posts and 2 printed copies per week.",                          "price": 1600, "unit": "per month"},
+    "boost":     {"name": "Christmas Boost", "desc": "Limited festive offer: 4 posts, A4 advert, 2 copies.",            "price": 1500, "unit": "once-off"},
+    "mag_digital": {"name": "Linkage Magazine: Digital", "desc": "24-page PDF edition.",       "price": 750,  "unit": "each"},
+    "mag_print":   {"name": "Linkage Magazine: Printed", "desc": "Printed copy, delivery included.", "price": 850,  "unit": "each"},
+    "mag_bulk":    {"name": "Linkage Magazine: Bulk",    "desc": "10 printed copies.",         "price": 2500, "unit": "each"},
+    "ad_full":    {"name": "Full-page A4 advert",  "desc": "Per issue. Limited space.", "price": 650, "unit": "per issue"},
+    "ad_quarter": {"name": "Quarter-page advert",  "desc": "Per issue. Limited space.", "price": 280, "unit": "per issue"},
+    "gf_bronze": {"name": "Green Fever Bronze", "desc": "5 workers clean a public space.", "price": 1500, "unit": "once-off"},
+    "gf_silver": {"name": "Green Fever Silver", "desc": "Full cleanup.",                   "price": 2500, "unit": "once-off"},
+    "gf_gold":   {"name": "Green Fever Gold",   "desc": "Everything in Silver plus 10 printed copies of The Linkage Magazine.", "price": 3500, "unit": "once-off"}
+  }
+}
